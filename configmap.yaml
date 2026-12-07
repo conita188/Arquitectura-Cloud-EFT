@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cleanmarket-config
+  namespace: cleanmarket
+data:
+  DB_HOST: "<RDS_ENDPOINT>"
+  DB_NAME: "cleanmarket"
+  DB_PORT: "3306"
+
+# 2026 - Disenador asignatura: Ignacio A. Pastenet M.

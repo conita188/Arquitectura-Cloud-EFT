@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: update-product
+  namespace: cleanmarket
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: update-product
+  template:
+    metadata:
+      labels:
+        app: update-product
+    spec:
+      containers:
+      - name: update-product
+        image: <ACCOUNT_ID>.dkr.ecr.us-east-1.amazonaws.com/cleanmarket-update-product:latest
+        ports:
+        - containerPort: 3003
+        env:
+        - name: PORT
+          value: "3003"
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: cleanmarket-config
+              key: DB_HOST
+        - name: DB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: cleanmarket-config
+              key: DB_NAME
+        - name: DB_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: cleanmarket-config
+              key: DB_PORT
+        - name: DB_USER
+          valueFrom:
+            secretKeyRef:
+              name: cleanmarket-secret
+              key: DB_USER
+        - name: DB_PASS
+          valueFrom:
+            secretKeyRef:
+              name: cleanmarket-secret
+              key: DB_PASS
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 250m
+            memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: update-product
+  namespace: cleanmarket
+spec:
+  selector:
+    app: update-product
+  ports:
+  - port: 3003
+    targetPort: 3003
+  type: ClusterIP
+
+# 2026 - Disenador asignatura: Ignacio A. Pastenet M.
